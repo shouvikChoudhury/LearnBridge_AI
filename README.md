@@ -1,4 +1,4 @@
-# LearnBridge AI — Round 1 Accessible Learning Concept
+# LearnBridge AI — Accessible Learning Concept
 
 **LearnBridge AI** is a proposed multilingual, voice-first GenAI learning companion, initially focused on helping visually impaired school students access textbooks, understand diagrams and practise independently. The included codebase is a prototype starting point—not a validated or production-ready educational service.
 
