@@ -11,6 +11,7 @@ LearnBridge AI is designed for the **Accessible Learning** challenge within GHCI
 - React + Vite frontend and FastAPI backend.
 - PDF text extraction with PyMuPDF and OCR fallback through Tesseract.
 - Gemini-powered textbook question answering using retrieved textbook passages.
+- Tutor responses can explain simply, summarize key points or walk through an idea step by step, with answers grounded in retrieved textbook passages.
 - Gemini image understanding for educational diagram descriptions.
 - Step-by-step mathematics explanations and chapter-based multiple-choice quizzes.
 - Browser speech synthesis and speech recognition where supported.

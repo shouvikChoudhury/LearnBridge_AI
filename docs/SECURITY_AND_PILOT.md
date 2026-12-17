@@ -32,7 +32,7 @@ This is a hackathon prototype, not a production-ready service.
 
 ## Gemini configuration and multilingual notes
 - The backend uses the `google-genai` SDK. Set `GEMINI_API_KEY` only in the backend environment; never prefix it with `VITE_` or place it in frontend code.
-- `GEMINI_MODEL` and `GEMINI_VISION_MODEL` are configurable. Confirm that the selected model is enabled for the project's Google AI Studio key before a live demo.
+- `GEMINI_MODEL` and `GEMINI_VISION_MODEL` default to `gemini-3.5-flash-lite`, which passed a live text-tutor check. Confirm that both selected model IDs are enabled for the project's Google AI Studio key before a live demo.
 - OCR uses `TESSERACT_LANG=eng+ben+hin`; the server must have all three Tesseract trained-data packages installed. The included backend Dockerfile installs them.
 - Character n-gram retrieval is a lightweight multilingual baseline, not a semantic multilingual embedding model. Evaluate retrieval quality on real English, Bengali and Hindi textbooks before a student pilot.
 - Browser speech recognition and speech synthesis are not guaranteed to support every language on every device. Test Bengali (`bn-IN`) and Hindi (`hi-IN`) on the actual demo devices and retain keyboard/text fallbacks.

@@ -136,7 +136,8 @@ button:disabled { opacity: .55; cursor: not-allowed }
 .question-form label { display: block; font-size: 10px; font-weight: 700; margin-bottom: 7px }
 .question-form textarea { width: 100%; min-height: 100px; border: 1px solid #dce3da; border-radius: 6px; padding: 11px; font-size: 11px; resize: vertical; outline: none; color: var(--ink); background: #fff }
 .question-form textarea::placeholder { color: #a0aaa1 }
-.question-form textarea:focus,.language-select select:focus { border-color: #78917b; box-shadow: 0 0 0 3px #edf2ec }
+.tutor-mode-select { width: 100%; margin-top: 2px; border: 1px solid #dce3da; border-radius: 6px; padding: 10px 11px; font-size: 11px; color: var(--ink); background: #fff }
+.question-form textarea:focus,.tutor-mode-select:focus,.language-select select:focus { border-color: #78917b; box-shadow: 0 0 0 3px #edf2ec }
 .form-actions { display: flex; justify-content: space-between; margin-top: 9px }
 .answer-card { margin-top: 18px; border: 1px solid #e2e8df; border-radius: 7px; background: #fcfdfb; overflow: hidden }
 .answer-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: #f4f7f2; color: #48634f; font-size: 9px; font-weight: 700; letter-spacing: .6px }

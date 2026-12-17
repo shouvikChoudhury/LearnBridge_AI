@@ -5,7 +5,7 @@ load_dotenv()
 
 # Gemini configuration. Keep the API key on the server; never expose it as VITE_*.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_VISION_MODEL = os.getenv("GEMINI_VISION_MODEL", "") or GEMINI_MODEL
 AI_TIMEOUT_SECONDS = float(os.getenv("AI_TIMEOUT_SECONDS", "90"))
 DATABASE_PATH = os.getenv("DATABASE_PATH", "./learnbridge.sqlite3")

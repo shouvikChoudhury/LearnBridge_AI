@@ -22,14 +22,14 @@ Set these environment variables in Render:
 
 ```env
 GEMINI_API_KEY=your_key
-GEMINI_MODEL=gemini-2.5-flash
-GEMINI_VISION_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_VISION_MODEL=gemini-3.5-flash-lite
 FRONTEND_URL=https://your-project.vercel.app
 MAX_UPLOAD_MB=15
 TESSERACT_LANG=eng+ben+hin
 ```
 
-Use model IDs available to your Google AI Studio project. Keep `GEMINI_API_KEY` on the backend only. `FRONTEND_URL` is added to the CORS allow-list by the application; alternatively, add multiple origins to `CORS_ORIGINS` as a comma-separated list.
+The default model IDs above were verified with a live text-tutor request. Confirm that both text and vision model IDs are enabled for your Google AI Studio project before the demo. Keep `GEMINI_API_KEY` on the backend only. `FRONTEND_URL` is added to the CORS allow-list by the application; alternatively, add multiple origins to `CORS_ORIGINS` as a comma-separated list.
 
 After deployment, check `https://your-backend.onrender.com/health`. The expected response is a small JSON object with `status: ok`.
 

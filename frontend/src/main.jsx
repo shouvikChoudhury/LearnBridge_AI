@@ -35,6 +35,7 @@ function App() {
   const [rate, setRate] = useState(0.92)
   const [language, setLanguage] = useState('English')
   const [question, setQuestion] = useState('')
+  const [tutorMode, setTutorMode] = useState('explain')
   const [answer, setAnswer] = useState('')
   const [asking, setAsking] = useState(false)
   const [pages, setPages] = useState([])
@@ -88,7 +89,13 @@ function App() {
     try {
       const result = await api('/api/tutor/ask', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ document_id: document.document_id, question, language, grade_level: 'school level' })
+        body: JSON.stringify({
+          document_id: document.document_id,
+          question,
+          language,
+          grade_level: 'school level',
+          mode: tutorMode
+        })
       })
       setAnswer(result.answer + `\n\nSource pages: ${result.sources.join(', ')}`)
     } catch (e) { notify('error', e.message) }
@@ -220,7 +227,8 @@ function App() {
             {active === 'reader' && <Reader document={document} pages={pages} uploading={uploading} fileRef={fileRef}
               uploadFile={uploadFile} rate={rate} setRate={setRate} notify={notify} />}
             {active === 'tutor' && <Tutor document={document} question={question} setQuestion={setQuestion} answer={answer}
-              asking={asking} askTutor={askTutor} startVoiceInput={startVoiceInput} speak={speak} rate={rate} />}
+              mode={tutorMode} setMode={setTutorMode} asking={asking} askTutor={askTutor}
+              startVoiceInput={startVoiceInput} speak={speak} rate={rate} />}
             {active === 'diagram' && <Diagram diagram={diagram} diagramDescription={diagramDescription} loading={visionLoading}
               imageRef={imageRef} describeImage={describeImage} speak={speak} rate={rate} />}
             {active === 'math' && <MathPanel problem={mathProblem} setProblem={setMathProblem} answer={mathAnswer}
@@ -282,7 +290,7 @@ function Reader({ document, pages, uploading, fileRef, uploadFile, rate, setRate
   </div>
 }
 
-function Tutor({ document, question, setQuestion, answer, asking, askTutor, startVoiceInput, speak, rate }) {
+function Tutor({ document, question, setQuestion, answer, mode, setMode, asking, askTutor, startVoiceInput, speak, rate }) {
   return <div className="tool-content">
     <div className="tool-heading"><div className="tool-icon purple"><Brain /></div><div><h2>Ask about your chapter</h2><p>Get an explanation based on the material you uploaded.</p></div></div>
     {!document && <div className="inline-warning"><AlertCircle size={17} /> Upload a textbook chapter first to ask grounded questions.</div>}
@@ -290,6 +298,12 @@ function Tutor({ document, question, setQuestion, answer, asking, askTutor, star
     <form className="question-form" onSubmit={askTutor}>
       <label htmlFor="tutor-question">What would you like to understand?</label>
       <textarea id="tutor-question" value={question} onChange={e => setQuestion(e.target.value)} placeholder="For example: Explain photosynthesis in simple steps…" />
+      <label htmlFor="tutor-mode">How should I explain it?</label>
+      <select id="tutor-mode" className="tutor-mode-select" value={mode} onChange={e => setMode(e.target.value)}>
+        <option value="explain">Explain simply</option>
+        <option value="summarize">Summarize in key points</option>
+        <option value="steps">Walk me through it step by step</option>
+      </select>
       <div className="form-actions"><button type="button" className="btn btn-soft" onClick={() => startVoiceInput(setQuestion)}><Mic size={16} /> Speak question</button>
         <button type="submit" className="btn btn-primary" disabled={asking || !document || !question.trim()}>{asking ? <Loader2 className="spin" size={16} /> : <Send size={16} />} Ask tutor</button></div>
     </form>

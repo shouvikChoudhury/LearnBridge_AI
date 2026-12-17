@@ -2,6 +2,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, ConfigDict
 
 Language = Literal["English", "Bengali", "Hindi"]
+TutorMode = Literal["explain", "summarize", "steps"]
 
 class StrictRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
@@ -11,6 +12,7 @@ class AskRequest(StrictRequest):
     question: str = Field(min_length=2, max_length=2000)
     language: Language = "English"
     grade_level: str = Field(default="school level", max_length=40)
+    mode: TutorMode = "explain"
 
 class QuizRequest(StrictRequest):
     document_id: str = Field(min_length=1, max_length=64)

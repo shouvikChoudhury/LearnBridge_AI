@@ -110,12 +110,18 @@ async def ask_tutor(req: AskRequest):
     if not matches:
         raise HTTPException(status_code=422, detail="No relevant readable text was found for this question.")
     context = "\n\n".join([f"[Page {m['page']}]\n{m['text']}" for m in matches])
+    mode_instructions = {
+        "explain": "Explain the idea in simple language. Define unfamiliar terms and use a helpful example when the excerpts support one.",
+        "summarize": "Summarize the relevant material in 3 to 5 concise points, keeping the key facts and relationships.",
+        "steps": "Explain the idea as a clear sequence of numbered steps. Make each step easy to follow when heard aloud.",
+    }
     messages = [
         {"role": "system", "content": (
             "You are LearnBridge AI, a patient and encouraging tutor for diverse school learners, including learners facing language, visual, reading or resource barriers. "
             "Answer using only the supplied chapter excerpts. If the answer is not supported, say you cannot find it in this chapter. "
             "Use short, clear sentences suitable for listening. Explain unfamiliar terms. Never invent page references. "
-            f"Respond in {req.language}, at {req.grade_level} level. End with Sources: page numbers used."
+            f"{mode_instructions[req.mode]} Respond in {req.language}, at {req.grade_level} level. "
+            "End with Sources: page numbers used."
         )},
         {"role": "user", "content": f"CHAPTER EXCERPTS:\n{context}\n\nSTUDENT QUESTION:\n{req.question}"}
     ]
