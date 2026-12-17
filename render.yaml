@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: learnbridge-ai-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_VISION_MODEL
+        value: gemini-3.8-flash
+      - key: TESSERACT_LANG
+        value: eng+ben+hin
+      - key: MAX_UPLOAD_MB
+        value: "15"
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: FRONTEND_URL
+        sync: false
