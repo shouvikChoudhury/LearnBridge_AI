@@ -1,10 +1,10 @@
-# LearnBridge AI — Round 1 Accessible Learning Concept
+# LearnBridge AI
 
 **LearnBridge AI** is a proposed multilingual, voice-first GenAI learning companion, initially focused on helping visually impaired school students access textbooks, understand diagrams and practise independently. The included codebase is a prototype starting point—not a validated or production-ready educational service.
 
-## GHCI ’27 challenge alignment
+## GHCI challenge alignment
 
-LearnBridge AI is designed for the **Accessible Learning** challenge within GHCI ’27’s theme, **Human-Centered AI: Solving for Scale, Solving for All**. It puts Generative AI at the centre of the learning experience while focusing on barriers across language and visual ability. The first pilot is deliberately scoped around visually impaired school students; the broader design goal is to make learning material more usable across different devices, languages and resource constraints. A priority pilot group is visually impaired school students who face barriers when textbooks and diagrams are available only in visual formats. English, Bengali and Hindi are the initial language focus.
+LearnBridge AI is designed for the **Accessible Learning** challenge within GHCI’s theme, **Human-Centered AI: Solving for Scale, Solving for All**. It puts Generative AI at the centre of the learning experience while focusing on barriers across language and visual ability. The first pilot is deliberately scoped around visually impaired school students; the broader design goal is to make learning material more usable across different devices, languages and resource constraints. A priority pilot group is visually impaired school students who face barriers when textbooks and diagrams are available only in visual formats. English, Bengali and Hindi are the initial language focus.
 
 ## Current code capabilities
 
