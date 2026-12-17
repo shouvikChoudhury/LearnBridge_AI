@@ -10,9 +10,9 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-3.8-flash
+        value: gemini-2.5-flash
       - key: GEMINI_VISION_MODEL
-        value: gemini-3.8-flash
+        value: gemini-2.5-flash
       - key: TESSERACT_LANG
         value: eng+ben+hin
       - key: MAX_UPLOAD_MB

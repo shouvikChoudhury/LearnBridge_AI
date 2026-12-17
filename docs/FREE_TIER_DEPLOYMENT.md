@@ -22,8 +22,8 @@ Set these environment variables in Render:
 
 ```env
 GEMINI_API_KEY=your_key
-GEMINI_MODEL=gemini-3.8-flash
-GEMINI_VISION_MODEL=gemini-3.8-flash
+GEMINI_MODEL=gemini-2.5-flash
+GEMINI_VISION_MODEL=gemini-2.5-flash
 FRONTEND_URL=https://your-project.vercel.app
 MAX_UPLOAD_MB=15
 TESSERACT_LANG=eng+ben+hin
