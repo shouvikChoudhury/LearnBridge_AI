@@ -210,8 +210,8 @@ function App() {
         {notice.text && <div className={`notice ${notice.type}`} role="status"><span>{notice.type === 'error' ? <AlertCircle size={18} /> : <CheckCircle2 size={18} />}</span>{notice.text}<button className="notice-close" aria-label="Dismiss message" onClick={() => setNotice({ type: '', text: '' })}>×</button></div>}
 
         <section className="welcome-row">
-          <div><p className="eyebrow">YOUR STUDY SPACE</p><h1>A calmer way to study.</h1>
-            <p className="welcome-copy">Bring a chapter, listen at your own pace, and work through the parts you want to understand better.</p></div>
+        <div><p className="eyebrow">A PLACE TO PICK UP WHERE YOU LEFT OFF</p><h1>Make room for the hard parts.</h1>
+            <p className="welcome-copy">Open a chapter, hear it read aloud, or ask about a passage. Take it one page at a time.</p></div>
           <div className="welcome-art" aria-hidden="true"><div className="art-circle"><Headphones size={52} /></div><span className="art-dot one" /><span className="art-dot two" /></div>
         </section>
 

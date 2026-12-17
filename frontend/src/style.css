@@ -179,3 +179,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1100px) { .content { padding: 26px } .topbar { padding: 0 26px } .workspace-grid { grid-template-columns: minmax(0,1.35fr) minmax(235px,.8fr) } }
 @media(max-width:850px) { .sidebar { transform: translateX(-100%); transition: transform .2s } .sidebar.open { transform: translateX(0) } .main-column { margin-left: 0 } .mobile-menu { display: grid } .mobile-close { display: grid; margin-left: auto; color: var(--ink) } .scrim { display: block; position: fixed; inset: 0; background: #17251d80; border: 0; z-index: 15 } .topbar { gap: 12px } .workspace-grid { grid-template-columns: 1fr } .right-panel { grid-template-columns: 1fr 1fr } .privacy-note { grid-column: 1/-1 } }
 @media(max-width:560px) { .content { padding: 19px 14px } .topbar { padding: 0 13px; height: 64px } .top-kicker { font-size: 8px } .topbar strong { font-size: 12px } .language-select { font-size: 0 } .language-select select { font-size: 10px; max-width: 100px } .welcome-row { min-height: unset; gap: 5px; padding-bottom: 19px } .welcome-row h1 { font-size: 27px } .welcome-copy { font-size: 11px } .welcome-art { width: 65px; margin: 0 } .art-circle { width: 55px; height: 55px } .art-circle svg { width: 28px } .right-panel { grid-template-columns: 1fr } .tool-content { padding: 16px; min-height: 460px } .tool-heading h2 { font-size: 18px } .tool-heading p { font-size: 10px } .quiz-intro { align-items: flex-start; flex-direction: column } .form-actions { gap: 7px } .form-actions .btn { flex: 1; padding: 9px 7px; font-size: 9px } .reader-toolbar { gap: 8px } .page-actions .btn { padding: 8px } }
+
+/* A little more warmth and breathing room in the study workspace. */
+:root { --canvas: #f4f2ec; --line: #e2ded4; --green: #365b48; --green-dark: #284536; --green-pale: #edf1e8; --amber: #bd8747 }
+.sidebar { background: #eeede5; border-color: #e0ddd3 }
+.topbar { background: rgba(250,249,245,.94) }
+.primary-panel,.panel-card { border-radius: 12px; box-shadow: 0 5px 18px rgba(42,48,39,.035) }
+.welcome-row { min-height: 145px }
